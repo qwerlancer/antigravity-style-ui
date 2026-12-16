@@ -344,6 +344,20 @@ test('hides the signed-in account launcher only while the skin is on', () => {
   app.disposeAll();
 });
 
+test('hides the composer model selector only while the skin is on', () => {
+  const app = mountApp();
+  app.plugin.apply(app.ctx);
+  const rule = "html[data-agy-ui='on'] [data-slot='conversation.input.model'] { display: none !important; }";
+  assert.ok(app.skinStyle().textContent.includes(rule), 'model selector must be hidden by the skin');
+  assert.ok(!app.chromeStyle().textContent.includes('conversation.input.model'),
+    'the always-present toggle chrome must not hide the model selector while the skin is off');
+  app.toggle();
+  assert.equal(app.skinStyle(), null, 'switching off removes the rule');
+  app.toggle();
+  assert.ok(app.skinStyle().textContent.includes(rule), 'switching back on hides the model selector again');
+  app.disposeAll();
+});
+
 test('the skin is self-contained: scoped CSS, local fonts, no remote requests', () => {
   const app = mountApp();
   app.plugin.apply(app.ctx);

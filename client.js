@@ -326,6 +326,8 @@ html[data-agy-ui='on'] [data-composer-card] button[class*='_primary']:hover { ba
 html[data-agy-ui='on'] [data-composer-card] button[class*='_primary']:disabled { background: #232328 !important; color: #6f6f7a !important; box-shadow: none; }
 html[data-agy-ui='on'] [data-composer-card] button:not([class*='_primary']):not([class*='_add']) { border-radius: 8px; color: #a1a1aa !important; font-size: 13px !important; font-weight: 450; }
 html[data-agy-ui='on'] [data-composer-card] button:not([class*='_primary']):not([class*='_add']):hover { background: #1e1e23 !important; color: #f4f4f5 !important; }
+/* The model picker (badge, model name, effort and chevron) is hidden in the Antigravity composer while the skin is on. */
+html[data-agy-ui='on'] [data-slot='conversation.input.model'] { display: none !important; }
 
 /* Messages and markdown */
 html[data-agy-ui='on'] [data-message-bubble] { padding: 10px 16px !important; border-radius: 16px !important; background: #151519 !important; color: #f4f4f5 !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 1px 2px rgba(0, 0, 0, 0.2); }

@@ -39,7 +39,7 @@ Click the **Antigravity** switch in the sidebar footer. The skin is **on by defa
 - If storage is unavailable or the stored value is missing/corrupt, the plugin safely defaults to on.
 - If activation fails partway (for example, the theme service rejects the token layer), the plugin rolls back every layer it added and leaves the switch off.
 - Switching off and back on happens without reloading the page. Uninstalling or disabling the plugin disposes everything it registered.
-- While the skin is on, the **Signed in to DeepSeek** account launcher in the sidebar footer is hidden, so it does not sit under the Antigravity switch. Switch the skin off to reach the account menu; it reappears immediately.
+- While the skin is on, the **Signed in to DeepSeek** account launcher in the sidebar footer and the **model selector** in the composer (badge, model name, reasoning effort and chevron) are hidden. Switch the skin off to reach the account menu or change models; both reappear immediately.
 
 ![Chat with Markdown, code and table styling](docs/preview-chat.png)
 
@@ -50,7 +50,7 @@ Click the **Antigravity** switch in the sidebar footer. The skin is **on by defa
 | Window canvas, sidebar, center column | Antigravity Onyx surface hierarchy and borders |
 | Brand row, nav, workspaces, session list | Mark + wordmark, pill new-session button, selected-row highlights, compact typography |
 | Sidebar footer | Antigravity switch; the signed-in account launcher is hidden while the skin is on |
-| Hero and composer | Onyx gradient card, 20px radius, light send button, subtle toolbar pills |
+| Hero and composer | Onyx gradient card, 20px radius, light send button, subtle toolbar pills; model selector hidden while the skin is on |
 | Conversation | Right-aligned rounded user bubbles, readable 14px assistant prose, action rows |
 | Markdown and code | Blue underlined links, inline code chips, 12px code cards, tables, blockquotes |
 | Right dock panel, dialogs, menus | Dark opaque surfaces, pill tabs, 12–16px radii |
@@ -72,7 +72,7 @@ DSH is in preview and some surfaces are styled through its hashed CSS-module cla
 ## Development
 
 ```sh
-npm test          # zero-dependency Node smoke suite (12 tests)
+npm test          # zero-dependency Node smoke suite (13 tests)
 ```
 
 The plugin has no build step. Browser code lives in `client.js` (`window.__ModuleLoader__.load(...)`); `index.js` is a no-op host entry. The smoke suite mocks the DSH slot, theme, locale and storage services and checks the factory contract, all activation layers, toggle/persistence, failure rollback, CSS scoping, local-only fonts, locale parity and asset presence.
