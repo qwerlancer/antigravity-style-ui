@@ -295,6 +295,8 @@ html[data-agy-ui='on'] [data-slot='sidebar'] input[class*='_searchInput'] { bord
 html[data-agy-ui='on'] [data-slot='sidebar'] [class*='_footArea'] { gap: 4px; padding-top: 6px; }
 html[data-agy-ui='on'] [data-slot='sidebar.settings'] button { width: 100%; min-height: 34px; padding: 0 10px; justify-content: flex-start; gap: 8px; border: 1px solid #222227; border-radius: 10px; background: #17171a; color: #d4d4d8; font-size: 13px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025); }
 html[data-agy-ui='on'] [data-slot='sidebar.settings'] button:hover { background: #1e1e23 !important; color: #f4f4f5; }
+/* The signed-in account launcher is host chrome; keep it out of the Antigravity sidebar while the skin is on. */
+html[data-agy-ui='on'] [data-slot='sidebar.settings'] button[data-signed-out='false'] { display: none !important; }
 html[data-agy-ui='on'] .agy-toggle { width: 100%; height: 34px; padding: 0 10px; border: 1px solid #222227; border-radius: 10px; background: #17171a; color: #d4d4d8; font-size: 13px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025); }
 html[data-agy-ui='on'] .agy-toggle:hover { background: #1e1e23; color: #f4f4f5; }
 html[data-agy-ui='on'] .agy-toggle[data-wide='false'] { width: 36px; height: 36px; padding: 0; border-color: transparent; background: transparent; box-shadow: none; justify-content: center; }

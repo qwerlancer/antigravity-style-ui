@@ -100,9 +100,12 @@ function mountApp({ storage = memoryStorage(), failTokens = false } = {}) {
     register(ns, messages) { locales.set(ns, messages); return () => locales.delete(ns); },
     bind(ns) {
       return (key) => {
-        const parts = key.split('.');
-        let cur = locales.get(ns);
-        for (const part of parts) cur = cur && cur[part];
+        const bundle = locales.get(ns);
+        const dict = bundle && (bundle.en || bundle);
+        const direct = dict && dict[key];
+        if (typeof direct === 'string') return direct;
+        let cur = dict;
+        for (const part of key.split('.')) cur = cur && cur[part];
         return typeof cur === 'string' ? cur : key;
       };
     },
@@ -323,6 +326,22 @@ test('missing services log and skip mounting', () => {
   }
   assert.equal(warnings.length, 1);
   assert.ok(warnings[0].includes('theme service unavailable'));
+});
+
+test('hides the signed-in account launcher only while the skin is on', () => {
+  const app = mountApp();
+  app.plugin.apply(app.ctx);
+  const rule = "html[data-agy-ui='on'] [data-slot='sidebar.settings'] button[data-signed-out='false'] { display: none !important; }";
+  assert.ok(app.skinStyle().textContent.includes(rule), 'signed-in account row must be hidden by the skin');
+  assert.ok(!rule.includes("data-rightbar") );
+  assert.ok(!app.chromeStyle().textContent.includes('data-signed-out'),
+    'the always-present toggle chrome must not hide the account row while the skin is off');
+  assert.equal(app.toggleNode().props['aria-label'], 'Antigravity style: on (click to turn off)');
+  app.toggle();
+  assert.equal(app.skinStyle(), null, 'switching off removes the rule');
+  assert.equal(app.isOn(), false);
+  assert.equal(app.toggleNode().props['aria-label'], 'Antigravity style: off (click to turn on)');
+  app.disposeAll();
 });
 
 test('the skin is self-contained: scoped CSS, local fonts, no remote requests', () => {
