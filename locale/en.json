@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Antigravity Style UI",
+    "description": "Onyx-dark appearance modeled after the Google Antigravity app, with a one-click sidebar switch."
+  },
+  "brand": {
+    "name": "Antigravity"
+  },
+  "toggle": {
+    "on": "Antigravity style: on (click to turn off)",
+    "off": "Antigravity style: off (click to turn on)"
+  }
+}

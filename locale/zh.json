@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Antigravity 风格界面",
+    "description": "仿 Google Antigravity 应用 Onyx 暗色外观，侧栏一键开关。"
+  },
+  "brand": {
+    "name": "Antigravity"
+  },
+  "toggle": {
+    "on": "Antigravity 外观：已开启（点击关闭）",
+    "off": "Antigravity 外观：已关闭（点击开启）"
+  }
+}
